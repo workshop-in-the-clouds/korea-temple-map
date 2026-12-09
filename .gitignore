@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.pyc
+pipeline/.venv/
+
+# 내려받은 원본 파일 (문체부 PDF 등). 저장소에는 주소와 해시만 남긴다.
+pipeline/input/
+
+# 비밀값
+.env
