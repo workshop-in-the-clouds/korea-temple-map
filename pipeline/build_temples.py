@@ -7,7 +7,7 @@
 - ID 형식은 temple_ + 6자리 번호다. 문체부 명단 순서대로 temple_000001부터 붙인다.
 - 이미 사찰 레코드 파일이 있으면 멈춘다. 그 뒤의 갱신은 지난 확정본과 비교하는
   절차(기획서 8.2)로 해야 하며, ID를 다시 붙이면 안 된다.
-- 레코드 모양은 기획서 7.2를 따른다. 좌표는 아직 계산하지 않아 null로 둔다.
+- 레코드 모양은 기획서 7.2를 따른다. 좌표는 관리자가 위성사진에서 찍어 admin.location에 넣으므로 null로 둔다.
 """
 
 import argparse
@@ -37,11 +37,8 @@ def make_record(n, row, source_version):
             "sourceVersion": source_version,
             "listNo": row["listNo"],
         },
-        "tour": None,
         "status": {"state": "active", "since": None, "reason": None},
-        "location": None,
-        "photo": None,
-        "admin": {"displayName": None, "description": None, "location": None, "photo": None},
+        "admin": {"description": None, "location": None, "photo": None},
     }
 
 

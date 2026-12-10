@@ -1,0 +1,17 @@
+{
+  "importedAt": "2026-12-09",
+  "webmap": "e8691edb26da4476a1a151d7ee5b4dce",
+  "basis": "Esri World Imagery",
+  "pins": [
+    {
+      "id": "temple_000932",
+      "name": "통도사",
+      "sido": "경남",
+      "sigungu": "양산시",
+      "lat": 35.487967,
+      "lng": 129.0637,
+      "check": "new"
+    }
+  ],
+  "problems": []
+}

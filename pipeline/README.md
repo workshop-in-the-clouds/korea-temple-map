@@ -1,6 +1,6 @@
 # 가져오기 작업 (pipeline)
 
-공공 데이터를 가져와 **검수 대기** 데이터(`data/staging/`)를 만드는 스크립트 모음이다. 흐름은 `docs/planning.md` 8장을 따른다.
+문체부 명단과 관리자가 찍은 좌표를 가져와 **검수 대기** 데이터(`data/staging/`)를 만드는 스크립트 모음이다. 흐름은 `docs/planning.md` 8장을 따른다.
 
 ## 준비
 
@@ -42,9 +42,47 @@ pipeline\.venv\Scripts\python.exe -m pip install -r pipeline\requirements.txt
 
    - `temples.json`이 이미 있으면 멈춘다. 그 뒤의 갱신은 지난 확정본과 비교하는 절차(기획서 8.2)로 해야 하며, 아직 만들지 않았다.
 
+## 관리자가 찍은 좌표 (기획서 7.3, 8.4)
+
+1. 절을 찾을 출발점 링크 목록을 만든다.
+
+   ```powershell
+   cd pipeline
+   .venv\Scripts\python.exe -X utf8 start_links.py --webmap <지도 ID> `
+     --temples ..\data\staging\temples.json --pilgrimages ..\data\staging\pilgrimages.json `
+     --out work\start_links.html
+   ```
+
+   - 기본은 순례 사찰만 만든다. `--all`을 붙이면 모든 사찰이다 (사찰마다 국가유산청을 한 번씩 조회해 오래 걸린다).
+   - 출발점은 국가유산청 국가유산검색 오픈API(인증키 없음)의 지정유산 좌표다. 이름에 절 이름이 든 지정유산 가운데 시도·시군구가 같은 것을 모아, 300m 안에 가장 많이 모인 무리의 가운데를 쓴다. 암자 유산('은해사 백흥암 ...')은 본절 유산이 없을 때만, 지정 해제된 유산은 해제되지 않은 유산에 좌표가 없을 때만 쓴다.
+   - 다른 절의 출발점과 200m 안에서 겹치면 표시한다. 유산을 다른 절(박물관)에 보관하는 경우다 (예: 상원사 → 월정사).
+   - 출발점이 없으면 같은 시군구 다른 절의 출발점을 대신 건다. 절마다 네이버·카카오 지도에서 주소를 검색해 보는 링크도 둔다. 그 지도의 좌표는 옮기지 않고 위치를 눈으로만 본다.
+   - 작업 지도에 이미 찍힌 절은 '지도에 있음'으로 표시한다.
+   - **결과 파일은 `pipeline/work/`에 두고 커밋하지 않는다** (`.gitignore`). 국가유산청 좌표는 저장·배포하지 않기로 했다 (기획서 7.3).
+2. 목록의 '위성사진' 링크를 누르면 작업 지도가 그 절 근처의 Esri 위성사진으로 열린다 (`?webmap=<지도 ID>&center=경도,위도&level=17`). 스케치 도구의 '포인트'로 중심 법당 지붕 위에 점을 찍고, 선택 도구로 그 점을 눌러 '피처 이름'을 사찰 ID(예: `temple_000932`)로 바꾼다. 다음 절로 가기 전에 지도를 저장한다.
+   - 링크는 늘 같은 탭에서 열린다. 지도를 두 탭에서 따로 저장하면 먼저 저장한 점이 지워질 수 있다.
+3. 지도에서 점을 읽어 좌표 검수 대기 파일을 만든다.
+
+   ```powershell
+   cd pipeline
+   .venv\Scripts\python.exe -X utf8 import_pins.py --webmap <지도 ID> `
+     --temples ..\data\staging\temples.json --out ..\data\staging\pins.json
+   ```
+
+   - 지도 ID는 Map Viewer 주소의 `webmap=` 뒤 32자다. 지금 작업 지도는 `e8691edb26da4476a1a151d7ee5b4dce`('사찰 좌표 시험', 공개)다.
+   - `--webmap`은 '모든 사람(공개)'으로 공유한 지도만 읽을 수 있다. 비공개 지도는 로그인 없이 읽을 수 없다 (2026-12-09 확인, 403 오류). 지도 내용을 JSON 파일로 가지고 있으면 `--file`로 읽는다.
+   - 웹 메르카토르 x·y를 위도·경도(소수 6자리)로 바꾼다. 글자 상자는 읽지 않는다.
+   - 사찰마다 지난 좌표(`admin.location`)와 비교해 `new`(처음) / `same`(1m 안) / `moved`(옮겨짐, 거리 m)를 적는다.
+   - 피처 이름이 사찰 ID가 아닌 점, 없는 ID, 같은 ID의 점이 여러 개인 경우, 한국 밖의 점은 `problems`로 따로 모은다. 같은 ID가 여러 개면 그 사찰은 좌표를 올리지 않는다.
+   - 바탕 지도가 Esri 위성사진이 아니면 경고한다.
+   - `temples.json`은 고치지 않는다. 확정은 관리자 웹에서 한다.
+
 ## 만들어지는 파일
 
 | 파일 | 내용 |
 |---|---|
 | `data/staging/mcst/<기준일>.json` | 문체부 명단 원본 스냅숏 (연번, 시도, 시군구, 주소, 사찰명, 소속) |
-| `data/staging/temples.json` | 사찰 레코드 (기획서 7.2 모양). 좌표는 아직 계산하지 않아 `location`이 `null`이다 |
+| `data/staging/temples.json` | 사찰 레코드 (기획서 7.2 모양). 좌표는 확정 전이라 `admin.location`이 `null`이다 |
+| `data/staging/pilgrimages.json` | 순례 목록 4개 (기획서 7.2) |
+| `data/staging/pins.json` | 관리자가 찍은 좌표의 검수 대기 파일 (`import_pins.py`) |
+| `pipeline/work/start_links.html` | 절을 찾을 출발점 링크 목록 (`start_links.py`). 국가유산청 좌표가 들어 있어 커밋하지 않는다 |
