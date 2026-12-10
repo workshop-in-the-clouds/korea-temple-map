@@ -4,6 +4,7 @@
     python start_links.py --webmap <지도 ID> --temples ../data/confirmed/temples.json \
         --pilgrimages ../data/staging/pilgrimages.json --out work/start_links.html
     python start_links.py ... --all      (순례 사찰만이 아니라 모든 사찰)
+    python start_links.py ... --sido 대구 (그 시도의 사찰 모두, 문체부 표기)
 
 - 출발점은 국가유산청 국가유산검색 오픈API(인증키 없음)의 지정유산 좌표다. 이름에 절 이름이
   든 지정유산 가운데 시도·시군구가 같고 지정 해제되지 않은 것을 모아, 300m 안에 가장 많이
@@ -289,12 +290,18 @@ def main():
     p.add_argument("--pilgrimages", required=True, type=Path)
     p.add_argument("--out", required=True, type=Path, help="결과 HTML. 저장소에 올리지 않는 work/ 폴더에 둔다")
     p.add_argument("--all", action="store_true", help="순례 사찰만이 아니라 모든 사찰 (시간이 오래 걸린다)")
+    p.add_argument("--sido", help="이 시도의 사찰만 (문체부 표기, 예: 대구). 순례 사찰이 아닌 절도 모두 고른다")
     args = p.parse_args()
 
     webmap = load_webmap(argparse.Namespace(file=None, webmap=args.webmap))
     temples = {t["id"]: t for t in json.loads(args.temples.read_text(encoding="utf-8"))["temples"]}
     pilgrimages = json.loads(args.pilgrimages.read_text(encoding="utf-8"))
-    selected = pick_temples(temples, pilgrimages, args.all)
+    selected = pick_temples(temples, pilgrimages, args.all or bool(args.sido))
+    if args.sido:
+        selected = [(t, lists) for t, lists in selected
+                    if (t.get("mcst") or t.get("manual") or {}).get("sido") == args.sido]
+        if not selected:
+            raise SystemExit(f"시도 '{args.sido}'의 사찰이 없다. 문체부 표기(예: 대구, 경북)로 쓴다.")
     print(f"{len(selected)}곳의 출발점을 국가유산청에서 찾는다...")
     rows = build_rows(selected, args.webmap, pinned_ids(webmap))
 
