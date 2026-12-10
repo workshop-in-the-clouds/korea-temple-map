@@ -40,12 +40,192 @@
       "check": "new"
     },
     {
+      "id": "temple_000099",
+      "name": "안일사",
+      "sido": "대구",
+      "sigungu": "남구",
+      "lat": 35.823626,
+      "lng": 128.575443,
+      "check": "new"
+    },
+    {
+      "id": "temple_000100",
+      "name": "법장사",
+      "sido": "대구",
+      "sigungu": "남구",
+      "lat": 35.823368,
+      "lng": 128.599565,
+      "check": "new"
+    },
+    {
+      "id": "temple_000101",
+      "name": "은적사",
+      "sido": "대구",
+      "sigungu": "남구",
+      "lat": 35.823651,
+      "lng": 128.589503,
+      "check": "new"
+    },
+    {
+      "id": "temple_000102",
+      "name": "임휴사",
+      "sido": "대구",
+      "sigungu": "달서구",
+      "lat": 35.809979,
+      "lng": 128.560269,
+      "check": "new"
+    },
+    {
+      "id": "temple_000103",
+      "name": "운흥사",
+      "sido": "대구",
+      "sigungu": "달성군",
+      "lat": 35.780226,
+      "lng": 128.603313,
+      "check": "new"
+    },
+    {
+      "id": "temple_000104",
+      "name": "남지장사",
+      "sido": "대구",
+      "sigungu": "달성군",
+      "lat": 35.734946,
+      "lng": 128.627492,
+      "check": "new"
+    },
+    {
+      "id": "temple_000105",
+      "name": "용연사",
+      "sido": "대구",
+      "sigungu": "달성군",
+      "lat": 35.747923,
+      "lng": 128.520089,
+      "check": "new"
+    },
+    {
+      "id": "temple_000106",
+      "name": "유가사",
+      "sido": "대구",
+      "sigungu": "달성군",
+      "lat": 35.712726,
+      "lng": 128.507394,
+      "check": "new"
+    },
+    {
+      "id": "temple_000107",
+      "name": "소재사",
+      "sido": "대구",
+      "sigungu": "달성군",
+      "lat": 35.691397,
+      "lng": 128.510244,
+      "check": "new"
+    },
+    {
+      "id": "temple_000108",
+      "name": "현풍포교당",
+      "sido": "대구",
+      "sigungu": "달성군",
+      "lat": 35.698091,
+      "lng": 128.446591,
+      "check": "new"
+    },
+    {
+      "id": "temple_000109",
+      "name": "용문사",
+      "sido": "대구",
+      "sigungu": "달성군",
+      "lat": 35.769075,
+      "lng": 128.539169,
+      "check": "new"
+    },
+    {
+      "id": "temple_000110",
+      "name": "화장사",
+      "sido": "대구",
+      "sigungu": "달성군",
+      "lat": 35.802969,
+      "lng": 128.502187,
+      "check": "new"
+    },
+    {
+      "id": "temple_000111",
+      "name": "관암사",
+      "sido": "대구",
+      "sigungu": "동구",
+      "lat": 35.977635,
+      "lng": 128.733513,
+      "check": "new"
+    },
+    {
+      "id": "temple_000112",
+      "name": "관음사",
+      "sido": "대구",
+      "sigungu": "동구",
+      "lat": 35.919187,
+      "lng": 128.664847,
+      "check": "new"
+    },
+    {
       "id": "temple_000113",
       "name": "동화사",
       "sido": "대구",
       "sigungu": "동구",
       "lat": 35.993147,
       "lng": 128.704274,
+      "check": "new"
+    },
+    {
+      "id": "temple_000114",
+      "name": "북지장사",
+      "sido": "대구",
+      "sigungu": "동구",
+      "lat": 35.976146,
+      "lng": 128.714996,
+      "check": "new"
+    },
+    {
+      "id": "temple_000115",
+      "name": "부인사",
+      "sido": "대구",
+      "sigungu": "동구",
+      "lat": 35.995329,
+      "lng": 128.673404,
+      "check": "new"
+    },
+    {
+      "id": "temple_000116",
+      "name": "파계사",
+      "sido": "대구",
+      "sigungu": "동구",
+      "lat": 36.001503,
+      "lng": 128.641135,
+      "check": "new"
+    },
+    {
+      "id": "temple_000117",
+      "name": "정법사",
+      "sido": "대구",
+      "sigungu": "동구",
+      "lat": 35.887224,
+      "lng": 128.631514,
+      "check": "new"
+    },
+    {
+      "id": "temple_000118",
+      "name": "서봉사",
+      "sido": "대구",
+      "sigungu": "남구",
+      "lat": 35.85419,
+      "lng": 128.597235,
+      "check": "new"
+    },
+    {
+      "id": "temple_000119",
+      "name": "성주사",
+      "sido": "대구",
+      "sigungu": "달성군",
+      "lat": 35.88127,
+      "lng": 128.499774,
       "check": "new"
     },
     {
@@ -253,6 +433,24 @@
       "sigungu": "경주시",
       "lat": 35.790264,
       "lng": 129.331813,
+      "check": "new"
+    },
+    {
+      "id": "temple_000734",
+      "name": "지보사",
+      "sido": "대구",
+      "sigungu": "군위군",
+      "lat": 36.257708,
+      "lng": 128.602159,
+      "check": "new"
+    },
+    {
+      "id": "temple_000735",
+      "name": "인각사",
+      "sido": "대구",
+      "sigungu": "군위군",
+      "lat": 36.127827,
+      "lng": 128.779304,
       "check": "new"
     },
     {
