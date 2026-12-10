@@ -5,8 +5,8 @@
         --temples ../data/staging/temples.json --out ../data/staging/pins.json
     python import_pins.py --file <저장한 지도 내용.json> ...
 
-- 관리자가 ArcGIS Online Map Viewer에서 Esri 위성사진을 보고 스케치 도구의 '포인트'로
-  찍은 점을 읽는다. 점의 '피처 이름'이 사찰 ID(예: temple_000932)여야 한다.
+- ArcGIS Online Map Viewer에서 Esri 위성사진을 보고 스케치 도구의 '포인트'로 찍은 점을
+  읽는다 (Claude가 찍고 관리자가 확인한 뒤 확정한다). 점의 '피처 이름'이 사찰 ID(예: temple_000932)여야 한다.
 - --webmap으로 읽으려면 지도가 '모든 사람(공개)'으로 공유돼 있어야 한다.
   비공개 지도는 로그인 없이 읽을 수 없다.
 - 결과는 검수 대기 파일이다. temples.json은 고치지 않는다. 확정은 관리자 웹에서 한다
