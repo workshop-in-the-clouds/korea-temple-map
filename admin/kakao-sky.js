@@ -8,6 +8,7 @@
   const KEY_RE = /^[0-9a-f]{32}$/i;
   const LEVEL = 2; // 카카오 지도 확대 수준 (1이 가장 가깝다). 관리자 웹의 Esri 줌 18과 비슷하게 맞춘다.
   const KOREA = { minLat: 33, maxLat: 39, minLng: 124, maxLng: 132 };
+  const LOAD_TIMEOUT_MS = 15000;
 
   const $ = (id) => document.getElementById(id);
   let map = null;
@@ -38,11 +39,17 @@
     loading = new Promise((resolve, reject) => {
       const script = document.createElement("script");
       script.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(key)}&autoload=false`;
-      script.onload = () => {
-        if (window.kakao && window.kakao.maps && typeof window.kakao.maps.load === "function") window.kakao.maps.load(resolve);
-        else reject(new Error("sdk"));
+      // 카카오 스크립트는 지도 본체를 따로 불러온다. 그것이 막히면 아무 소식이 없으므로 시간 제한을 둔다.
+      const timer = setTimeout(() => reject(new Error("timeout")), LOAD_TIMEOUT_MS);
+      const done = (fn) => (arg) => {
+        clearTimeout(timer);
+        fn(arg);
       };
-      script.onerror = () => reject(new Error("sdk"));
+      script.onload = () => {
+        if (window.kakao && window.kakao.maps && typeof window.kakao.maps.load === "function") window.kakao.maps.load(done(resolve));
+        else done(reject)(new Error("sdk"));
+      };
+      script.onerror = done(() => reject(new Error("sdk")));
       document.head.append(script);
     });
     return loading;
