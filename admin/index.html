@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; frame-src https://map.kakao.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; frame-src 'self' https://www.arcgis.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>관리자 웹 · 우리나라 사찰 지도</title>
@@ -43,6 +43,11 @@
         <label><input type="checkbox" id="remember"> 이 브라우저에 토큰 기억 (끄면 탭을 닫을 때 지운다)</label>
       </div>
       <div class="row">
+        <label class="label" for="kakao-key">카카오 지도 키</label>
+        <input id="kakao-key" name="kakao-key" placeholder="카카오 JavaScript 키 (비우면 카카오 스카이뷰 없이)" spellcheck="false" size="50">
+      </div>
+      <p class="hint small">카카오 개발자 사이트에서 만든 앱의 JavaScript 키. 지도 대조 칸에 카카오 스카이뷰를 띄우는 데만 쓰고, 이 브라우저에만 저장한다 (admin/README.md).</p>
+      <div class="row">
         <span class="label"></span>
         <button type="submit">열기</button>
       </div>
@@ -60,7 +65,7 @@
 
     <div class="review-grid">
     <div class="panel list-panel">
-      <p class="hint">줄을 누르면 오른쪽에 그 점이 카카오맵으로 열린다. <b>스카이뷰</b>를 켜고 점이 그 절의 경내에 있는지 절·전각 이름으로 본다. 더 자세히 볼 때는 <b>위성사진</b>(ArcGIS Map Viewer, 점을 찍은 Esri 위성사진)을 연다. 카카오의 좌표는 읽거나 옮기지 않는다. 확인한 점을 골라 <b>확정</b>하면 확정본의 <code>admin.location</code>에 들어간다.</p>
+      <p class="hint">줄을 누르면 오른쪽에 그 점이 <b>Esri 위성사진</b>(점을 찍은 사진)과 <b>카카오 스카이뷰</b>에 함께 표시된다. 두 사진에서 점이 그 절의 경내 가운데에 있는지 본다. 카카오 쪽의 '이름 보기'를 켜면 절·전각 이름도 보인다. 카카오의 좌표는 읽거나 옮기지 않는다. 확인한 점을 골라 <b>확정</b>하면 확정본의 <code>admin.location</code>에 들어간다.</p>
       <div class="actions">
         <label><input type="checkbox" id="only-open" checked> 확정할 점만 보기</label>
         <button id="select-all" type="button">보이는 점 모두 고르기</button>
@@ -87,24 +92,44 @@
       <p id="result" class="result" hidden></p>
     </div>
 
-    <aside class="panel side-panel" aria-label="카카오맵 대조">
+    <aside class="panel side-panel" aria-label="지도 대조">
       <div class="side-head">
-        <div id="kakao-title" class="side-title">카카오맵 대조</div>
-        <a id="kakao-newtab" target="_blank" rel="noopener noreferrer" hidden>새 탭에서 열기</a>
+        <div id="kakao-title" class="side-title">지도 대조</div>
       </div>
       <div class="side-nav">
         <button id="prev" type="button" disabled>◀ 이전</button>
         <label><input type="checkbox" id="current-select" disabled> 이 점 고르기</label>
-        <a id="current-arcgis" target="arcgis-pin" hidden>위성사진</a>
         <span class="spacer"></span>
         <button id="next" type="button" disabled>다음 ▶</button>
       </div>
-      <div class="frame-wrap">
-        <iframe id="kakao-frame" title="카카오맵" referrerpolicy="no-referrer"
-          sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms"></iframe>
-        <p id="kakao-empty" class="frame-empty">목록에서 줄을 누르면 여기에 카카오맵이 열린다.</p>
+      <div class="frames">
+        <div class="frame-box">
+          <div class="frame-label">
+            <b>Esri 위성사진</b> <span class="muted">점을 찍은 사진 (ArcGIS 작업 지도)</span>
+            <span class="spacer"></span>
+            <a id="current-arcgis" target="arcgis-pin" hidden>Map Viewer에서 열기</a>
+          </div>
+          <div class="frame-wrap">
+            <iframe id="esri-frame" title="Esri 위성사진 (ArcGIS)" referrerpolicy="no-referrer"
+              sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+            <p id="esri-empty" class="frame-empty">목록에서 줄을 누르면 여기에 위성사진이 열린다.</p>
+          </div>
+          <div class="credit">위성사진: Esri, Vantor, Earthstar Geographics, and the GIS User Community</div>
+        </div>
+        <div class="frame-box">
+          <div class="frame-label">
+            <b>카카오 스카이뷰</b> <span class="muted">같은 좌표의 점 하나만</span>
+            <span class="spacer"></span>
+            <a id="kakao-newtab" target="_blank" rel="noopener noreferrer" hidden>카카오맵에서 열기</a>
+          </div>
+          <div class="frame-wrap">
+            <iframe id="kakao-frame" title="카카오 스카이뷰" referrerpolicy="no-referrer"
+              sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+            <p id="kakao-empty" class="frame-empty">목록에서 줄을 누르면 여기에 카카오 스카이뷰가 열린다.</p>
+          </div>
+        </div>
       </div>
-      <p class="hint small">카카오맵 화면을 그대로 보여 준다. 우리 페이지는 그 안의 내용을 읽지 않는다.</p>
+      <p class="hint small">위: ArcGIS 앱 화면을 그대로 띄운다. 아래: 카카오 지도 API로 스카이뷰에 우리 점만 표시한다 (토큰과 분리된 틀). 두 지도 모두 보기만 하고, 그 안의 좌표나 정보를 읽지 않는다.</p>
     </aside>
     </div>
 

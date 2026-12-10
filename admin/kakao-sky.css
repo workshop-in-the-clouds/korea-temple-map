@@ -1,0 +1,12 @@
+html, body { margin: 0; height: 100%; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; color: #222; background: #f3f3f3; }
+[hidden] { display: none !important; }
+#map { position: absolute; inset: 0; }
+#labels {
+  position: absolute; top: 8px; left: 8px; z-index: 10;
+  padding: 3px 8px; border: 1px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; user-select: none;
+}
+.msg {
+  position: absolute; inset: 0; z-index: 20; margin: 0; padding: 24px;
+  display: flex; align-items: center; justify-content: center; text-align: center; white-space: pre-line;
+  background: #f3f3f3; color: #555;
+}

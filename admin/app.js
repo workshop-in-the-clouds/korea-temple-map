@@ -69,6 +69,16 @@
     return `${MAPVIEWER}?${center}&basemapUrl=${WORLD_IMAGERY}`;
   }
 
+  // ArcGIS Instant Apps 'Basic': Esri가 제공하는 보기 전용 앱. 공개된 작업 지도를 Esri 위성사진 위에 띄운다.
+  const INSTANT_BASIC = "https://www.arcgis.com/apps/instant/basic/index.html";
+  const esriEmbedLink = (webmap, lat, lng) =>
+    WEBMAP_ID.test(webmap || "") ? `${INSTANT_BASIC}?webmap=${webmap}&center=${lng},${lat}&level=${REVIEW_LEVEL}` : null;
+
+  // 카카오 스카이뷰 칸(kakao-sky.html)은 sandbox 틀에 넣어 이 페이지와 출처를 떼어 놓는다. 값은 # 뒤로 넘긴다.
+  const KAKAO_KEY = /^[0-9a-f]{32}$/i;
+  const kakaoSkyLink = (key, lat, lng) =>
+    `kakao-sky.html#${new URLSearchParams({ k: key || "", lat: String(lat), lng: String(lng) })}`;
+
   const kakaoLink = (name, lat, lng) => `https://map.kakao.com/link/map/${encodeURIComponent(name)},${lat},${lng}`;
 
   function b64ToBytes(b64) {
@@ -207,11 +217,12 @@
       branch: saved.branch || "main",
       token,
       remember: Boolean(localStorage.getItem(STORE.token)),
+      kakaoKey: typeof saved.kakaoKey === "string" ? saved.kakaoKey : "",
     };
   }
 
   function saveSettings(cfg) {
-    localStorage.setItem(STORE.settings, JSON.stringify({ mode: cfg.mode, owner: cfg.owner, repo: cfg.repo, branch: cfg.branch }));
+    localStorage.setItem(STORE.settings, JSON.stringify({ mode: cfg.mode, owner: cfg.owner, repo: cfg.repo, branch: cfg.branch, kakaoKey: cfg.kakaoKey }));
     sessionStorage.removeItem(STORE.token);
     localStorage.removeItem(STORE.token);
     if (cfg.mode === "github" && cfg.token) (cfg.remember ? localStorage : sessionStorage).setItem(STORE.token, cfg.token);
@@ -229,6 +240,7 @@
     $("branch").value = cfg.branch;
     $("token").value = cfg.token;
     $("remember").checked = cfg.remember;
+    $("kakao-key").value = cfg.kakaoKey || "";
     updateModeFields();
     $("signin-error").hidden = !error;
     $("signin-error").textContent = error || "";
@@ -249,8 +261,10 @@
       branch: $("branch").value.trim() || "main",
       token: $("token").value.trim(),
       remember: $("remember").checked,
+      kakaoKey: $("kakao-key").value.trim(),
     };
     if (cfg.mode === "github" && !(cfg.owner && cfg.repo)) return showSignin(cfg, "저장소의 소유자와 이름을 넣는다.");
+    if (cfg.kakaoKey && !KAKAO_KEY.test(cfg.kakaoKey)) return showSignin(cfg, "카카오 지도 키는 영문·숫자 32자다. 모르면 비운다.");
     const api = makeClient(cfg);
     try {
       await api.checkRepo();
@@ -494,32 +508,43 @@
     updatePanel();
   }
 
-  // ---------- 카카오맵 대조 패널 ----------
-  // 카카오맵 웹페이지를 틀(iframe)에 그대로 띄운다. 키나 카카오 스크립트를 쓰지 않고,
-  // 다른 출처라 우리 페이지는 그 안의 내용(카카오 좌표 등)을 읽을 수 없다.
+  // ---------- 지도 대조 패널 ----------
+  // 위: Esri 위성사진. ArcGIS 앱(Instant Apps 'Basic')을 틀(iframe)에 그대로 띄운다. 작업 지도의 점이 보인다.
+  // 아래: 카카오 스카이뷰. kakao-sky.html이 카카오 지도 API로 우리 좌표의 점 하나만 표시한다.
+  //   sandbox="allow-scripts" 틀이라 출처가 떨어져, 카카오 스크립트는 이 페이지의 저장 공간(토큰)을 읽을 수 없다.
+  // 이 페이지에는 다른 서비스의 스크립트를 넣지 않고, 틀 안의 내용도 읽지 않는다.
 
-  function showPin(id) {
-    const row = id && state.data ? state.data.rows.find((r) => r.pin.id === id) : null;
-    state.current = row ? id : null;
-    const frame = $("kakao-frame");
-    if (row && inKorea(row.pin.lat, row.pin.lng)) {
-      const url = kakaoLink(row.pin.name || row.pin.id, row.pin.lat, row.pin.lng);
+  function setFrame(frameId, emptyId, url, emptyText) {
+    const frame = $(frameId);
+    if (url) {
       if (frame.dataset.url !== url) {
         frame.dataset.url = url;
         frame.src = url;
       }
-      $("kakao-empty").hidden = true;
-      $("kakao-newtab").href = url;
-      $("kakao-newtab").hidden = false;
-      $("current-arcgis").href = mapViewerLink(state.data.pinsDoc.webmap, row.pin.lat, row.pin.lng);
-      $("current-arcgis").hidden = false;
+      $(emptyId).hidden = true;
     } else {
       delete frame.dataset.url;
       frame.removeAttribute("src");
-      $("kakao-empty").hidden = false;
-      $("kakao-newtab").hidden = true;
-      $("current-arcgis").hidden = true;
+      $(emptyId).hidden = false;
+      if (emptyText) $(emptyId).textContent = emptyText;
     }
+  }
+
+  function showPin(id) {
+    const row = id && state.data ? state.data.rows.find((r) => r.pin.id === id) : null;
+    state.current = row ? id : null;
+    const pin = row && inKorea(row.pin.lat, row.pin.lng) ? row.pin : null;
+    const webmap = state.data ? state.data.pinsDoc.webmap : null;
+    const kakao = pin ? kakaoLink(pin.name || pin.id, pin.lat, pin.lng) : null;
+    const sky = pin ? kakaoSkyLink(state.cfg.kakaoKey, pin.lat, pin.lng) : null;
+    const esri = pin ? esriEmbedLink(webmap, pin.lat, pin.lng) : null;
+    setFrame("kakao-frame", "kakao-empty", sky, "목록에서 줄을 누르면 여기에 카카오 스카이뷰가 열린다.");
+    setFrame("esri-frame", "esri-empty", esri,
+      pin ? "작업 지도 ID가 없어 위성사진을 띄울 수 없다. 'Map Viewer에서 열기'를 쓴다." : "목록에서 줄을 누르면 여기에 위성사진이 열린다.");
+    $("kakao-newtab").hidden = !kakao;
+    if (kakao) $("kakao-newtab").href = kakao;
+    $("current-arcgis").hidden = !pin;
+    if (pin) $("current-arcgis").href = mapViewerLink(webmap, pin.lat, pin.lng);
     for (const tr of document.querySelectorAll("#pins tbody tr")) tr.classList.toggle("current", tr.dataset.id === state.current);
     const tr = state.current && document.querySelector(`#pins tbody tr[data-id="${state.current}"]`);
     if (tr) tr.scrollIntoView({ block: "nearest" });
@@ -533,7 +558,7 @@
       row
         ? el("span", {}, el("b", {}, row.pin.name || row.pin.id), ` ${row.pin.sido || ""} ${row.pin.sigungu || ""} `,
             el("small", { class: "muted" }, index >= 0 ? `(${index + 1}/${state.visible.length})` : ""))
-        : "카카오맵 대조",
+        : "지도 대조",
     );
     $("prev").disabled = !state.visible.length || index === 0;
     $("next").disabled = !state.visible.length || index === state.visible.length - 1;
