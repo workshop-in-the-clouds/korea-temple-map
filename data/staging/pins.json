@@ -10,7 +10,7 @@
       "sigungu": "강남구",
       "lat": 37.515204,
       "lng": 127.057101,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000005",
@@ -19,7 +19,7 @@
       "sigungu": "강북구",
       "lat": 37.655515,
       "lng": 126.989726,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000049",
@@ -28,7 +28,7 @@
       "sigungu": "종로구",
       "lat": 37.573919,
       "lng": 126.982103,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000066",
@@ -37,7 +37,7 @@
       "sigungu": "금정구",
       "lat": 35.284066,
       "lng": 129.068801,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000099",
@@ -46,7 +46,7 @@
       "sigungu": "남구",
       "lat": 35.823626,
       "lng": 128.575443,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000100",
@@ -55,7 +55,7 @@
       "sigungu": "남구",
       "lat": 35.823368,
       "lng": 128.599565,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000101",
@@ -64,7 +64,7 @@
       "sigungu": "남구",
       "lat": 35.823651,
       "lng": 128.589503,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000102",
@@ -73,7 +73,7 @@
       "sigungu": "달서구",
       "lat": 35.809979,
       "lng": 128.560269,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000103",
@@ -82,7 +82,7 @@
       "sigungu": "달성군",
       "lat": 35.780226,
       "lng": 128.603313,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000104",
@@ -91,7 +91,7 @@
       "sigungu": "달성군",
       "lat": 35.734946,
       "lng": 128.627492,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000105",
@@ -100,7 +100,7 @@
       "sigungu": "달성군",
       "lat": 35.747923,
       "lng": 128.520089,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000106",
@@ -109,7 +109,7 @@
       "sigungu": "달성군",
       "lat": 35.712726,
       "lng": 128.507394,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000107",
@@ -118,7 +118,7 @@
       "sigungu": "달성군",
       "lat": 35.691397,
       "lng": 128.510244,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000108",
@@ -127,7 +127,7 @@
       "sigungu": "달성군",
       "lat": 35.698091,
       "lng": 128.446591,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000109",
@@ -136,7 +136,7 @@
       "sigungu": "달성군",
       "lat": 35.769075,
       "lng": 128.539169,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000110",
@@ -145,7 +145,7 @@
       "sigungu": "달성군",
       "lat": 35.802969,
       "lng": 128.502187,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000111",
@@ -154,7 +154,7 @@
       "sigungu": "동구",
       "lat": 35.977635,
       "lng": 128.733513,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000112",
@@ -163,7 +163,7 @@
       "sigungu": "동구",
       "lat": 35.919187,
       "lng": 128.664847,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000113",
@@ -172,7 +172,7 @@
       "sigungu": "동구",
       "lat": 35.993147,
       "lng": 128.704274,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000114",
@@ -181,7 +181,7 @@
       "sigungu": "동구",
       "lat": 35.976146,
       "lng": 128.714996,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000115",
@@ -190,7 +190,7 @@
       "sigungu": "동구",
       "lat": 35.995329,
       "lng": 128.673404,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000116",
@@ -199,7 +199,7 @@
       "sigungu": "동구",
       "lat": 36.001503,
       "lng": 128.641135,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000117",
@@ -208,7 +208,7 @@
       "sigungu": "동구",
       "lat": 35.887224,
       "lng": 128.631514,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000118",
@@ -217,7 +217,7 @@
       "sigungu": "남구",
       "lat": 35.85419,
       "lng": 128.597235,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000119",
@@ -226,7 +226,7 @@
       "sigungu": "달성군",
       "lat": 35.88127,
       "lng": 128.499774,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000124",
@@ -235,7 +235,7 @@
       "sigungu": "강화군",
       "lat": 37.688223,
       "lng": 126.321467,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000226",
@@ -244,7 +244,7 @@
       "sigungu": "여주시",
       "lat": 37.297536,
       "lng": 127.661631,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000263",
@@ -253,7 +253,7 @@
       "sigungu": "화성시",
       "lat": 37.212318,
       "lng": 127.005168,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000282",
@@ -262,7 +262,7 @@
       "sigungu": "속초시",
       "lat": 38.175725,
       "lng": 128.484526,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000286",
@@ -271,7 +271,7 @@
       "sigungu": "양양군",
       "lat": 38.124882,
       "lng": 128.627788,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000290",
@@ -280,7 +280,7 @@
       "sigungu": "영월군",
       "lat": 37.372038,
       "lng": 128.260937,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000293",
@@ -289,7 +289,7 @@
       "sigungu": "원주시",
       "lat": 37.399654,
       "lng": 128.049813,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000302",
@@ -298,7 +298,7 @@
       "sigungu": "인제군",
       "lat": 38.12858,
       "lng": 128.447992,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000304",
@@ -307,7 +307,7 @@
       "sigungu": "정선군",
       "lat": 37.182966,
       "lng": 128.892637,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000310",
@@ -316,7 +316,7 @@
       "sigungu": "평창군",
       "lat": 37.731711,
       "lng": 128.592126,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000351",
@@ -325,7 +325,7 @@
       "sigungu": "보은군",
       "lat": 36.54252,
       "lng": 127.833688,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000403",
@@ -334,7 +334,7 @@
       "sigungu": "공주시",
       "lat": 36.55871,
       "lng": 127.012171,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000452",
@@ -343,7 +343,7 @@
       "sigungu": "예산군",
       "lat": 36.663,
       "lng": 126.622537,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000480",
@@ -352,7 +352,7 @@
       "sigungu": "고창군",
       "lat": 35.497078,
       "lng": 126.578331,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000491",
@@ -361,7 +361,7 @@
       "sigungu": "김제시",
       "lat": 35.723037,
       "lng": 127.053559,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000527",
@@ -370,7 +370,7 @@
       "sigungu": "부안군",
       "lat": 35.61777,
       "lng": 126.58747,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000617",
@@ -379,7 +379,7 @@
       "sigungu": "구례군",
       "lat": 35.256635,
       "lng": 127.497563,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000649",
@@ -388,7 +388,7 @@
       "sigungu": "순천시",
       "lat": 35.002235,
       "lng": 127.275886,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000657",
@@ -397,7 +397,7 @@
       "sigungu": "여수시",
       "lat": 34.591345,
       "lng": 127.803878,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000667",
@@ -406,7 +406,7 @@
       "sigungu": "장성군",
       "lat": 35.439467,
       "lng": 126.883149,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000678",
@@ -415,7 +415,7 @@
       "sigungu": "해남군",
       "lat": 34.47631,
       "lng": 126.616853,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000707",
@@ -424,7 +424,7 @@
       "sigungu": "경주시",
       "lat": 35.837648,
       "lng": 129.402961,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000714",
@@ -433,6 +433,24 @@
       "sigungu": "경주시",
       "lat": 35.790264,
       "lng": 129.331813,
+      "check": "same"
+    },
+    {
+      "id": "temple_000732",
+      "name": "신흥암",
+      "sido": "대구",
+      "sigungu": "군위군",
+      "lat": 36.150177,
+      "lng": 128.628397,
+      "check": "new"
+    },
+    {
+      "id": "temple_000733",
+      "name": "압곡사",
+      "sido": "대구",
+      "sigungu": "군위군",
+      "lat": 36.189881,
+      "lng": 128.81246,
       "check": "new"
     },
     {
@@ -442,7 +460,7 @@
       "sigungu": "군위군",
       "lat": 36.257708,
       "lng": 128.602159,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000735",
@@ -451,6 +469,33 @@
       "sigungu": "군위군",
       "lat": 36.127827,
       "lng": 128.779304,
+      "check": "same"
+    },
+    {
+      "id": "temple_000736",
+      "name": "법주사",
+      "sido": "대구",
+      "sigungu": "군위군",
+      "lat": 36.272772,
+      "lng": 128.43869,
+      "check": "new"
+    },
+    {
+      "id": "temple_000737",
+      "name": "수태사",
+      "sido": "대구",
+      "sigungu": "군위군",
+      "lat": 36.1842,
+      "lng": 128.783217,
+      "check": "new"
+    },
+    {
+      "id": "temple_000738",
+      "name": "석굴암(구 제2석굴암)",
+      "sido": "대구",
+      "sigungu": "군위군",
+      "lat": 36.048165,
+      "lng": 128.640722,
       "check": "new"
     },
     {
@@ -460,7 +505,7 @@
       "sigungu": "김천시",
       "lat": 36.116387,
       "lng": 128.004095,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000818",
@@ -469,7 +514,7 @@
       "sigungu": "영천시",
       "lat": 35.991953,
       "lng": 128.790083,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000832",
@@ -478,7 +523,7 @@
       "sigungu": "의성군",
       "lat": 36.45845,
       "lng": 128.750356,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000932",
@@ -487,7 +532,7 @@
       "sigungu": "양산시",
       "lat": 35.487967,
       "lng": 129.0637,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000965",
@@ -496,7 +541,7 @@
       "sigungu": "하동군",
       "lat": 35.232688,
       "lng": 127.650191,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000976",
@@ -505,7 +550,7 @@
       "sigungu": "합천군",
       "lat": 35.8012,
       "lng": 128.097973,
-      "check": "new"
+      "check": "same"
     },
     {
       "id": "temple_000992",
@@ -514,7 +559,7 @@
       "sigungu": "평창군",
       "lat": 37.78651,
       "lng": 128.564071,
-      "check": "new"
+      "check": "same"
     }
   ],
   "problems": []
