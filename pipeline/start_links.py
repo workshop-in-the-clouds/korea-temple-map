@@ -1,7 +1,7 @@
 """사찰을 위성사진에서 찾을 출발점 링크 목록(HTML)을 만든다 (기획서 7.3).
 
 사용 예:
-    python start_links.py --webmap <지도 ID> --temples ../data/staging/temples.json \
+    python start_links.py --webmap <지도 ID> --temples ../data/confirmed/temples.json \
         --pilgrimages ../data/staging/pilgrimages.json --out work/start_links.html
     python start_links.py ... --all      (순례 사찰만이 아니라 모든 사찰)
 

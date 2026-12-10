@@ -2,15 +2,16 @@
 
 사용 예:
     python import_pins.py --webmap <지도 ID> \
-        --temples ../data/staging/temples.json --out ../data/staging/pins.json
+        --temples ../data/confirmed/temples.json --out ../data/staging/pins.json
     python import_pins.py --file <저장한 지도 내용.json> ...
 
 - ArcGIS Online Map Viewer에서 Esri 위성사진을 보고 스케치 도구의 '포인트'로 찍은 점을
   읽는다 (Claude가 찍고 관리자가 확인한 뒤 확정한다). 점의 '피처 이름'이 사찰 ID(예: temple_000932)여야 한다.
 - --webmap으로 읽으려면 지도가 '모든 사람(공개)'으로 공유돼 있어야 한다.
   비공개 지도는 로그인 없이 읽을 수 없다.
-- 결과는 검수 대기 파일이다. temples.json은 고치지 않는다. 확정은 관리자 웹에서 한다
-  (기획서 8.1). 확정하면 admin.location에 들어간다.
+- --temples에는 확정본(data/confirmed/temples.json)을 주어 지난 좌표와 비교한다.
+- 결과는 검수 대기 파일이다. temples.json은 고치지 않는다. 확정은 관리자 웹(admin/)에서 한다
+  (기획서 8.1). 확정하면 확정본의 admin.location에 들어간다.
 """
 
 import argparse

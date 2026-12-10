@@ -483,7 +483,7 @@ https://www.mcst.go.kr/attachFiles/viewer/result/202612/{저장파일명}.pdf.fi
 | 카카오맵 | 카카오맵에 표시할 때만 답이 있음 | 데브톡 공식 답변(2026-11~12): 사용자가 독립적으로 정한 좌표는 저장해 카카오맵 마커로 쓸 수 있다. 네이버 지도에 표시하거나 공개 파일로 배포하는 경우는 답이 없고, 2026-09-28에는 불가 답변도 있었다 |
 | 브이월드 (항공사진) | 위험 높음 | 이용약관(2026-10-30 시행) 제19조④ 서비스로 얻은 정보의 무단 복제·제공 금지, ⑥ 무단 저장 금지 |
 | OpenStreetMap 지도 | 쓸 수는 있으나 ODbL | 타일 정책은 대량 다운로드를 금지한다. 지도에서 데이터를 뽑아내면 공유 의무가 생길 수 있다 (OSM 법률 FAQ 7장, 2026-11-21 수정) |
-| Esri World Imagery (위성사진) | **허용 (ArcGIS 앱 안에서)** | Esri 'World Imagery Uses Permitted' 문서: ArcGIS 앱(ArcGIS Online Map Viewer, ArcGIS Pro 등)에서 이 사진을 보고 지물을 따서 만든 벡터 데이터는 자체 사이트나 오픈데이터 사이트에 공개할 수 있다 (arcgis.com 항목 8e90a00a…, 2025-11 수정, 2026-12-09 확인). 이 허락은 ArcGIS 앱 안에서의 작업에 대한 것이라 우리 관리자 웹에 이 사진을 띄워 찍는 것은 해당하지 않을 수 있다 (아래 'Esri 위성사진 세부') |
+| Esri World Imagery (위성사진) | **허용 (ArcGIS 앱 안에서)** | Esri 'World Imagery Uses Permitted' 문서: ArcGIS 앱(ArcGIS Online Map Viewer, ArcGIS Pro 등)에서 이 사진을 보고 지물을 따서 만든 벡터 데이터는 자체 사이트나 오픈데이터 사이트에 공개할 수 있다 (arcgis.com 항목 8e90a00a…, 2025-11 수정, 2026-12-09 확인). 이 허락은 ArcGIS 앱 안에서의 작업에 대한 것이라 우리 관리자 웹에 이 사진을 띄워 찍는 것은 해당하지 않을 수 있다 (아래 'Esri 위성사진 세부'). 그래서 관리자 웹은 위성사진을 띄우지 않고 ArcGIS Map Viewer 링크만 둔다 (2026-12-10, planning.md 11장 18번) |
 
 **Esri 위성사진 세부 (2026-12-09 확인)**
 - 무료 계정: ArcGIS Online의 '공개 계정(public account)'은 무료이고 개인·비상업 용도다. 지도를 만들고 저장·공유할 수 있고, 저장 공간은 2GB다. 분석, 호스팅 레이어 게시, ArcGIS 위치 서비스(주소 검색 등) 사용은 할 수 없다. Map Viewer에는 직접 점·선을 그리는 '스케치 레이어'가 있다 (ArcGIS Online FAQ, doc.esri.com).

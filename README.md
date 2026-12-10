@@ -13,4 +13,6 @@
 ## 문서
 - [기획서](docs/planning.md)
 - [데이터 출처 조사 결과](docs/data-sources.md)
+- [가져오기 작업](pipeline/README.md)
+- [관리자 웹](admin/README.md)
 - [클로드 코드 작업 규칙](CLAUDE.md)

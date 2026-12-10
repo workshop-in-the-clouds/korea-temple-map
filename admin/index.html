@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>관리자 웹 · 우리나라 사찰 지도</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>우리나라 사찰 지도 · 관리자 웹</h1>
+  <div id="who" class="who"></div>
+</header>
+
+<main>
+  <section id="signin" class="panel" hidden>
+    <h2>로그인</h2>
+    <p class="hint">이 저장소 하나에만 권한을 준 GitHub fine-grained 토큰(Contents 읽기·쓰기)을 넣는다. 토큰은 이 브라우저에만 저장되고, GitHub API(api.github.com) 말고는 어디에도 보내지 않는다.</p>
+    <form id="signin-form" autocomplete="off">
+      <div id="mode-row" class="row" hidden>
+        <span class="label">모드</span>
+        <label><input type="radio" name="mode" value="local" checked> 로컬 시험 (이 컴퓨터의 파일에 쓴다, 토큰 필요 없음)</label>
+        <label><input type="radio" name="mode" value="github"> GitHub</label>
+      </div>
+      <div class="row gh-only">
+        <label class="label" for="owner">저장소</label>
+        <input id="owner" name="owner" placeholder="소유자" spellcheck="false" size="22"> /
+        <input id="repo" name="repo" placeholder="저장소 이름" spellcheck="false" size="22">
+      </div>
+      <div class="row">
+        <label class="label" for="branch">브랜치</label>
+        <input id="branch" name="branch" value="main" spellcheck="false" size="22">
+      </div>
+      <div class="row gh-only">
+        <label class="label" for="token">토큰</label>
+        <input id="token" name="token" type="password" placeholder="github_pat_… (비우면 보기만)" spellcheck="false" size="50">
+      </div>
+      <div class="row gh-only">
+        <span class="label"></span>
+        <label><input type="checkbox" id="remember"> 이 브라우저에 토큰 기억 (끄면 탭을 닫을 때 지운다)</label>
+      </div>
+      <div class="row">
+        <span class="label"></span>
+        <button type="submit">열기</button>
+      </div>
+      <p id="signin-error" class="error" hidden></p>
+    </form>
+  </section>
+
+  <section id="review" hidden>
+    <div class="toolbar">
+      <h2>좌표 검수·확정</h2>
+      <button id="reload" type="button">다시 불러오기</button>
+    </div>
+    <div id="summary" class="summary"></div>
+    <div id="notices"></div>
+
+    <div class="panel">
+      <p class="hint">점마다 <b>위성사진</b>을 눌러 ArcGIS Map Viewer에서 그 점이 절의 경내 가운데에 있는지 본다(기획서 7.3 '찍는 자리'). <b>카카오맵</b>은 우리 좌표를 카카오맵에 띄워 절·전각 이름과 대조하는 링크다. 카카오의 좌표는 읽거나 옮기지 않는다. 확인한 점을 골라 <b>확정</b>하면 확정본의 <code>admin.location</code>에 들어간다.</p>
+      <div class="actions">
+        <label><input type="checkbox" id="only-open" checked> 확정할 점만 보기</label>
+        <button id="select-all" type="button">보이는 점 모두 고르기</button>
+        <button id="select-none" type="button">고른 것 풀기</button>
+        <span class="spacer"></span>
+        <span id="selected-count" class="muted"></span>
+        <button id="confirm" type="button" class="primary" disabled>고른 점 확정</button>
+      </div>
+      <div class="table-wrap">
+        <table id="pins">
+          <thead>
+            <tr>
+              <th class="c-sel"></th>
+              <th>사찰</th>
+              <th>시도·시군구</th>
+              <th>위도, 경도</th>
+              <th>상태</th>
+              <th>확인할 점</th>
+              <th>지도</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="result" class="result" hidden></p>
+    </div>
+
+    <div class="panel" id="problems-panel" hidden>
+      <h3>짝을 짓지 못한 점 (가져오기 <code>problems</code>)</h3>
+      <p class="hint">확정할 수 없다. 작업 지도에서 점의 '피처 이름'을 고치거나 겹친 점을 지운 뒤 <code>import_pins.py</code>로 다시 가져온다.</p>
+      <ul id="problems"></ul>
+    </div>
+
+    <div class="panel">
+      <h3>좌표가 없는 절</h3>
+      <div id="missing"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  사찰 이름·시도·시군구: 문화체육관광부, 전통사찰 현황(2026.6.1. 기준), 공공누리 제4유형 · 좌표: Esri 위성사진(World Imagery) 위에 찍은 점
+</footer>
+
+<dialog id="confirm-dialog">
+  <form method="dialog">
+    <h3>좌표 확정</h3>
+    <p id="confirm-text"></p>
+    <ul id="confirm-list"></ul>
+    <p class="hint" id="confirm-target"></p>
+    <div class="actions">
+      <span class="spacer"></span>
+      <button value="cancel">그만두기</button>
+      <button value="ok" class="primary">확정</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
