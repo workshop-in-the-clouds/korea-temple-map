@@ -22,7 +22,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 37.515204,
+          "lng": 127.057101,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -114,7 +119,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 37.655515,
+          "lng": 126.989726,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -1126,7 +1136,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 37.573919,
+          "lng": 126.982103,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -1517,7 +1532,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.284066,
+          "lng": 129.068801,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -2276,7 +2296,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.823626,
+          "lng": 128.575443,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -2299,7 +2324,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.823368,
+          "lng": 128.599565,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -2322,7 +2352,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.823651,
+          "lng": 128.589503,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -2345,7 +2380,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.809979,
+          "lng": 128.560269,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -2368,7 +2408,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.780226,
+          "lng": 128.603313,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -2391,7 +2436,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.734946,
+          "lng": 128.627492,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -2414,7 +2464,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.747923,
+          "lng": 128.520089,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -2437,7 +2492,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.712726,
+          "lng": 128.507394,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -2460,7 +2520,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.691397,
+          "lng": 128.510244,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -2483,7 +2548,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.698091,
+          "lng": 128.446591,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -2506,7 +2576,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.769075,
+          "lng": 128.539169,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -2529,7 +2604,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.802969,
+          "lng": 128.502187,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -2552,7 +2632,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.977635,
+          "lng": 128.733513,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -2575,7 +2660,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.919187,
+          "lng": 128.664847,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -2598,7 +2688,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.993147,
+          "lng": 128.704274,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -2621,7 +2716,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.976146,
+          "lng": 128.714996,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -2644,7 +2744,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.995329,
+          "lng": 128.673404,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -2667,7 +2772,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 36.001503,
+          "lng": 128.641135,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -2690,7 +2800,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.887224,
+          "lng": 128.631514,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -2713,7 +2828,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.85419,
+          "lng": 128.597235,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -2736,7 +2856,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.88127,
+          "lng": 128.499774,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -2851,7 +2976,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 37.688223,
+          "lng": 126.321467,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -5197,7 +5327,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 37.297536,
+          "lng": 127.661631,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -6048,7 +6183,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 37.212318,
+          "lng": 127.005168,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -6485,7 +6625,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 38.175725,
+          "lng": 128.484526,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -6577,7 +6722,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 38.124882,
+          "lng": 128.627788,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -6669,7 +6819,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 37.372038,
+          "lng": 128.260937,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -6738,7 +6893,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 37.399654,
+          "lng": 128.049813,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -6945,7 +7105,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 38.12858,
+          "lng": 128.447992,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -6991,7 +7156,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 37.182966,
+          "lng": 128.892637,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -7129,7 +7299,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 37.731711,
+          "lng": 128.592126,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -8072,7 +8247,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 36.54252,
+          "lng": 127.833688,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -9268,7 +9448,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 36.55871,
+          "lng": 127.012171,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -10395,7 +10580,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 36.663,
+          "lng": 126.622537,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -11039,7 +11229,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.497078,
+          "lng": 126.578331,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -11292,7 +11487,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.723037,
+          "lng": 127.053559,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -12120,7 +12320,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.61777,
+          "lng": 126.58747,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -14190,7 +14395,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.256635,
+          "lng": 127.497563,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -14926,7 +15136,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.002235,
+          "lng": 127.275886,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -15110,7 +15325,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 34.591345,
+          "lng": 127.803878,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -15340,7 +15560,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.439467,
+          "lng": 126.883149,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -15593,7 +15818,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 34.47631,
+          "lng": 126.616853,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -16260,7 +16490,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.837648,
+          "lng": 129.402961,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -16421,7 +16656,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.790264,
+          "lng": 129.331813,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -16881,7 +17121,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 36.257708,
+          "lng": 128.602159,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -16904,7 +17149,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 36.127827,
+          "lng": 128.779304,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -17088,7 +17338,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 36.116387,
+          "lng": 128.004095,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -18813,7 +19068,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.991953,
+          "lng": 128.790083,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -19135,7 +19395,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 36.45845,
+          "lng": 128.750356,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -21435,7 +21700,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.487967,
+          "lng": 129.0637,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -22194,7 +22464,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.232688,
+          "lng": 127.650191,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -22447,7 +22722,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 35.8012,
+          "lng": 128.097973,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     },
@@ -22831,7 +23111,12 @@
       },
       "admin": {
         "description": null,
-        "location": null,
+        "location": {
+          "lat": 37.78651,
+          "lng": 128.564071,
+          "basis": "Esri World Imagery",
+          "pinnedAt": "2026-12-10"
+        },
         "photo": null
       }
     }
