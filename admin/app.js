@@ -35,7 +35,7 @@
   };
 
   const $ = (id) => document.getElementById(id);
-  const state = { api: null, cfg: null, data: null, selected: new Set(), busy: false };
+  const state = { api: null, cfg: null, data: null, selected: new Set(), busy: false, current: null, visible: [] };
 
   // ---------- 작은 도구 ----------
 
@@ -261,6 +261,7 @@
     state.cfg = cfg;
     state.api = api;
     state.selected.clear();
+    state.current = null;
     $("signin").hidden = true;
     $("review").hidden = false;
     renderWho();
@@ -420,13 +421,24 @@
     );
   }
 
+  function toggleSelected(id, on) {
+    if (on) state.selected.add(id);
+    else state.selected.delete(id);
+    const box = document.querySelector(`#pins tbody tr[data-id="${id}"] input[type="checkbox"]`);
+    if (box) box.checked = on;
+    if (state.current === id) $("current-select").checked = on;
+    updateSelection();
+  }
+
   function renderRows() {
     const onlyOpen = $("only-open").checked;
     const tbody = $("pins").tBodies[0];
     const webmap = state.data.pinsDoc.webmap;
     const rows = state.data.rows.filter((r) => !onlyOpen || r.check !== "same" || r.problems.length);
+    state.visible = rows;
     if (!rows.length) {
-      tbody.replaceChildren(el("tr", {}, el("td", { colspan: 7, class: "muted center" }, "확정할 점이 없다.")));
+      tbody.replaceChildren(el("tr", {}, el("td", { colspan: 6, class: "muted center" }, "확정할 점이 없다.")));
+      showPin(null);
       return;
     }
     tbody.replaceChildren(
@@ -437,36 +449,41 @@
           "aria-label": `${pin.name} 고르기`,
           disabled: !row.confirmable,
           checked: state.selected.has(pin.id),
-          onchange: (ev) => {
-            if (ev.target.checked) state.selected.add(pin.id);
-            else state.selected.delete(pin.id);
-            updateSelection();
-          },
+          onchange: (ev) => toggleSelected(pin.id, ev.target.checked),
         });
         const checks = [
           ...row.problems.map((p) => el("div", { class: "error" }, p)),
           ...row.notes.map((n) => el("div", { class: "muted" }, n)),
         ];
         const links = inKorea(pin.lat, pin.lng)
-          ? [
-              el("a", { href: mapViewerLink(webmap, pin.lat, pin.lng), target: MAP_TAB }, "위성사진"),
-              " · ",
-              el("a", { href: kakaoLink(pin.name || pin.id, pin.lat, pin.lng), target: "_blank", rel: "noopener noreferrer" }, "카카오맵"),
-            ]
+          ? [el("a", { href: mapViewerLink(webmap, pin.lat, pin.lng), target: MAP_TAB }, "위성사진")]
           : [];
+        const classes = [row.problems.length ? "blocked" : row.check === "same" ? "done" : "", "clickable"];
+        if (state.current === pin.id) classes.push("current");
         return el(
           "tr",
-          { class: row.problems.length ? "blocked" : row.check === "same" ? "done" : "" },
+          {
+            class: classes.join(" ").trim(),
+            "data-id": pin.id,
+            tabindex: 0,
+            onclick: (ev) => {
+              if (!ev.target.closest("input, a, button, label")) showPin(pin.id);
+            },
+            onkeydown: (ev) => {
+              if (ev.key === "Enter" && ev.target === ev.currentTarget) showPin(pin.id);
+            },
+          },
           el("td", { class: "c-sel" }, box),
           el(
             "td",
             {},
             el("b", {}, pin.name || "(이름 없음)"),
+            " ",
+            el("span", { class: "muted" }, `${pin.sido || ""} ${pin.sigungu || ""}`),
             el("br"),
             el("small", { class: "muted mono" }, pin.id),
             row.lists.length ? el("div", { class: "lists" }, row.lists.join(" · ")) : null,
           ),
-          el("td", { class: "nowrap" }, `${pin.sido || ""} ${pin.sigungu || ""}`),
           el("td", { class: "mono" }, `${pin.lat}, ${pin.lng}`),
           el("td", {}, statusCell(row)),
           el("td", {}, checks.length ? checks : el("span", { class: "muted" }, "없음")),
@@ -474,6 +491,63 @@
         );
       }),
     );
+    updatePanel();
+  }
+
+  // ---------- 카카오맵 대조 패널 ----------
+  // 카카오맵 웹페이지를 틀(iframe)에 그대로 띄운다. 키나 카카오 스크립트를 쓰지 않고,
+  // 다른 출처라 우리 페이지는 그 안의 내용(카카오 좌표 등)을 읽을 수 없다.
+
+  function showPin(id) {
+    const row = id && state.data ? state.data.rows.find((r) => r.pin.id === id) : null;
+    state.current = row ? id : null;
+    const frame = $("kakao-frame");
+    if (row && inKorea(row.pin.lat, row.pin.lng)) {
+      const url = kakaoLink(row.pin.name || row.pin.id, row.pin.lat, row.pin.lng);
+      if (frame.dataset.url !== url) {
+        frame.dataset.url = url;
+        frame.src = url;
+      }
+      $("kakao-empty").hidden = true;
+      $("kakao-newtab").href = url;
+      $("kakao-newtab").hidden = false;
+      $("current-arcgis").href = mapViewerLink(state.data.pinsDoc.webmap, row.pin.lat, row.pin.lng);
+      $("current-arcgis").hidden = false;
+    } else {
+      delete frame.dataset.url;
+      frame.removeAttribute("src");
+      $("kakao-empty").hidden = false;
+      $("kakao-newtab").hidden = true;
+      $("current-arcgis").hidden = true;
+    }
+    for (const tr of document.querySelectorAll("#pins tbody tr")) tr.classList.toggle("current", tr.dataset.id === state.current);
+    const tr = state.current && document.querySelector(`#pins tbody tr[data-id="${state.current}"]`);
+    if (tr) tr.scrollIntoView({ block: "nearest" });
+    updatePanel();
+  }
+
+  function updatePanel() {
+    const row = state.current && state.data ? state.data.rows.find((r) => r.pin.id === state.current) : null;
+    const index = row ? state.visible.indexOf(row) : -1;
+    $("kakao-title").replaceChildren(
+      row
+        ? el("span", {}, el("b", {}, row.pin.name || row.pin.id), ` ${row.pin.sido || ""} ${row.pin.sigungu || ""} `,
+            el("small", { class: "muted" }, index >= 0 ? `(${index + 1}/${state.visible.length})` : ""))
+        : "카카오맵 대조",
+    );
+    $("prev").disabled = !state.visible.length || index === 0;
+    $("next").disabled = !state.visible.length || index === state.visible.length - 1;
+    const box = $("current-select");
+    box.disabled = !(row && row.confirmable);
+    box.checked = Boolean(row && state.selected.has(row.pin.id));
+  }
+
+  function step(delta) {
+    if (!state.visible.length) return;
+    const row = state.current ? state.data.rows.find((r) => r.pin.id === state.current) : null;
+    const index = row ? state.visible.indexOf(row) : -1;
+    const next = index < 0 ? (delta > 0 ? 0 : state.visible.length - 1) : index + delta;
+    if (next >= 0 && next < state.visible.length) showPin(state.visible[next].pin.id);
   }
 
   function renderProblems() {
@@ -647,5 +721,10 @@
   $("select-all").addEventListener("click", () => selectVisible(true));
   $("select-none").addEventListener("click", () => selectVisible(false));
   $("confirm").addEventListener("click", onConfirm);
+  $("prev").addEventListener("click", () => step(-1));
+  $("next").addEventListener("click", () => step(1));
+  $("current-select").addEventListener("change", (ev) => {
+    if (state.current) toggleSelected(state.current, ev.target.checked);
+  });
   showSignin(loadSettings());
 })();
